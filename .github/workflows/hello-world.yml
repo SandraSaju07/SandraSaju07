@@ -3,11 +3,17 @@ name: Hello World
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   hello:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
       - name: Print a greeting
         run: echo "Hello! My first GitHub Actions workflow is running."
 
