@@ -13,18 +13,14 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
-
-      - name: Print a greeting
-        run: echo "Hello! My first GitHub Actions workflow is running."
-
-      - name: Display current date
-        run: date
+      
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
 
       - name: Display Python version
         run: python --version
 
-      - name: Display working directory
-        run: pwd
-
-      - name: List files
-        run: ls -la
+      - name: Run Python script
+        run: python scripts/hello.py
