@@ -6,6 +6,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
   generate-readme:
@@ -50,4 +51,27 @@ jobs:
             fi
 
             git push origin HEAD:automation/update-readme
+          fi
+
+      - name: Create Pull Request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          PR_NUMBER=$(gh pr list \
+            --repo "$GITHUB_REPOSITORY" \
+            --base main \
+            --head automation/update-readme \
+            --state open \
+            --json number \
+            --jq '.[0].number')
+
+          if [-n "$PR_NUMBER"]; then
+            echo "An Open PR already exists: #$PR_NUMBER"
+          else
+            gh pr create \
+              --repo "$GITHUB_REPOSITORY" \
+              --base main \
+              --head automation/update-readme \
+              --title "Update automated README" \
+              --body "This PR contains the latest READEME generated automatically by the GitHub Actions workflow."
           fi
