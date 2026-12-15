@@ -43,5 +43,12 @@ jobs:
             echo "No changes to commit."
           else
             git commit -m "Update README"
-            git push origin HEAD:${GITHUB_REF_NAME}
+
+            git fetch origin automation/update-readme
+
+            if git show-ref --verify --quiet refs/remotes/origin/automation/update-readme; then
+              git rebase origin/automation/update-readme
+            fi
+
+            git push origin HEAD:automation/update-readme
           fi
