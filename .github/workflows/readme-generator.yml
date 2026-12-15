@@ -28,7 +28,7 @@ jobs:
         run: pip install -r requirements.txt
     
       - name: Generate README
-        run: python generate_readme.py
+        run: python scripts/generate_readme.py
 
       - name: Configure Git Identity
         run: |
